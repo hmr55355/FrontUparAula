@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { QueryClientProvider } from '@tanstack/react-query'
+import { queryClient } from '@/lib/queryClient'
 import { Toaster } from '@/components/ui/sonner'
 
 import { ErrorBoundary } from '@/components/ErrorBoundary'
@@ -69,17 +70,6 @@ const InstitutionSettings = lazy(() =>
   import('@/pages/institution/InstitutionSettings').then((m) => ({ default: m.InstitutionSettings }))
 )
 
-const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      retry: 1,
-      refetchOnWindowFocus: false,
-      // Colecciones muy reusadas y poco cambiantes (cursos, institución actual,
-      // etc.) no necesitan re-pedirse en cada montaje de componente.
-      staleTime: 60_000,
-    },
-  },
-})
 
 function RouteFallback() {
   return <div className="flex min-h-[50vh] items-center justify-center text-sm text-muted-foreground">Cargando...</div>

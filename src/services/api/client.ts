@@ -22,6 +22,8 @@ api.interceptors.response.use(
   (error) => {
     if (error.response?.status === 401) {
       useAuthStore.getState().logout()
+      // Sesión vencida o revocada: tampoco quedan sus datos en el equipo.
+      void import('@/lib/localData').then(({ wipeLocalData }) => wipeLocalData())
       if (typeof window !== 'undefined' && window.location.pathname !== '/login') {
         window.location.href = '/login'
       }

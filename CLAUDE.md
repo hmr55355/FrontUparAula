@@ -45,6 +45,19 @@ Libera el puerto en vez de cambiar la configuración.
 - **Diálogos por curso**: van con `key` que incluya curso y período, o conservan
   el borrador del curso anterior al cambiar de curso.
 
+## Seguridad
+
+- **Cerrar sesión pasa por `signOut()`** (`lib/localData.ts`): avisa al servidor para
+  que el token deje de servir y luego `wipeLocalData()` borra la caché de consultas,
+  las respuestas que guardó el service worker (`api-*`), el almacenamiento del
+  navegador y el curso, la jornada y la vista elegidos. Solo se conserva el tema.
+  Un 401 también borra todo. Cualquier store o caché nueva debe quedar cubierta ahí:
+  los equipos del colegio los usa más de un docente.
+- **`public/.htaccess` lleva la CSP** y las cabeceras de seguridad. Si se agrega un
+  servicio externo (fuentes, analítica, un CDN), va en la CSP o el navegador lo
+  bloquea. `.mjs` y `.wasm` tienen su `AddType`: con `nosniff`, Hostinger los
+  entregaría como texto y no se ejecutarían.
+
 ## Trampas conocidas
 
 - Un `<input>` dentro de una tabla con `table-layout: auto` ensancha su columna;

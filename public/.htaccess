@@ -15,7 +15,22 @@
 # Evita que el navegador cachee index.html de forma agresiva: cada deploy nuevo
 # debe verse reflejado de inmediato en vez de servir una versión vieja cacheada.
 <IfModule mod_headers.c>
-  <FilesMatch "index\.html$">
+  <FilesMatch "(index\.html|sw\.js|manifest\.webmanifest)$">
     Header set Cache-Control "no-cache, must-revalidate"
   </FilesMatch>
+
+  # Cabeceras de seguridad (lección traída de UparHogar): la app guarda datos de menores de edad.
+  # Solo se carga lo propio, la API y Google Fonts. Imágenes, audio y descargas llegan como blob:
+  # porque se piden con el token. Si se agrega otro servicio externo, va aquí o el navegador lo bloquea.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://uparaulaback.upartechnology.com; worker-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; frame-ancestors 'none'"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "no-referrer"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set Permissions-Policy "camera=(), geolocation=(), microphone=(self)"
+</IfModule>
+
+# Con nosniff, un .mjs o .wasm servido como texto no se ejecuta (así falló el visor de PDF de UparHogar).
+<IfModule mod_mime.c>
+  AddType text/javascript .mjs
+  AddType application/wasm .wasm
 </IfModule>

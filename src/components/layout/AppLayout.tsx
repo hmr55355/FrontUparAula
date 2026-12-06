@@ -14,6 +14,7 @@ import { useCurrentInstitution } from '@/hooks/useCurrentInstitution'
 import { useEffectiveRole } from '@/hooks/useEffectiveRole'
 import { useActiveShift } from '@/hooks/useActiveShift'
 import { useAvatarUrl } from '@/hooks/useAvatarUrl'
+import { signOut } from '@/lib/localData'
 import { cn } from '@/lib/utils'
 import { setGradeScale } from '@/utils/gradeHelpers'
 import { navItemsFor, type NavItem } from '@/config/navItems'
@@ -23,7 +24,6 @@ export function AppLayout({ children }: { children: ReactNode }) {
   const navigate = useNavigate()
   const location = useLocation()
   const user = useAuthStore((s) => s.user)
-  const logout = useAuthStore((s) => s.logout)
   const { isDark, toggle } = useThemeStore()
   const [drawerOpen, setDrawerOpen] = useState(false)
   const { data: institution } = useCurrentInstitution()
@@ -47,8 +47,8 @@ export function AppLayout({ children }: { children: ReactNode }) {
     document.documentElement.classList.toggle('dark', isDark)
   }, [isDark])
 
-  const handleLogout = () => {
-    logout()
+  const handleLogout = async () => {
+    await signOut()
     navigate('/login')
   }
 

@@ -8,7 +8,7 @@ import { useAuthStore } from '@/store/authStore'
 import { useThemeStore } from '@/store/themeStore'
 import { useMonitorCourseStore } from '@/store/monitorCourseStore'
 import { monitorAppApi } from '@/services/api/monitorApp'
-import { authApi } from '@/services/api/auth'
+import { signOut } from '@/lib/localData'
 import { ErrorBoundary } from '@/components/ErrorBoundary'
 import type { MonitorCourse } from '@/types/monitors'
 
@@ -36,7 +36,6 @@ export function MonitorLayout() {
   const navigate = useNavigate()
   const token = useAuthStore((s) => s.token)
   const user = useAuthStore((s) => s.user)
-  const logout = useAuthStore((s) => s.logout)
   const { isDark, toggle } = useThemeStore()
   const { course, courses } = useMonitorCourse()
   const setCourseMonitorId = useMonitorCourseStore((s) => s.setCourseMonitorId)
@@ -49,12 +48,7 @@ export function MonitorLayout() {
   if (user?.account_type !== 'monitor') return <Navigate to="/dashboard" replace />
 
   const handleLogout = async () => {
-    try {
-      await authApi.logout()
-    } catch {
-      // Si el token ya no sirve, igual cerramos la sesión local.
-    }
-    logout()
+    await signOut()
     navigate('/login')
   }
 

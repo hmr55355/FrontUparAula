@@ -5,11 +5,10 @@ import { toast } from 'sonner'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { authApi } from '@/services/api/auth'
-import { useAuthStore } from '@/store/authStore'
+import { wipeLocalData } from '@/lib/localData'
 
 export function DangerZone() {
   const navigate = useNavigate()
-  const logout = useAuthStore((s) => s.logout)
   const [deleting, setDeleting] = useState(false)
 
   const deleteAccount = async () => {
@@ -18,7 +17,7 @@ export function DangerZone() {
     setDeleting(true)
     try {
       await authApi.deleteAccount()
-      logout()
+      await wipeLocalData()
       navigate('/login')
       toast.success('Cuenta eliminada.')
     } catch {
