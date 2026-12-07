@@ -12,7 +12,14 @@ tomadas con el usuario) está en el repo del backend, en `docs/contexto-claude.m
 npm run dev      # http://localhost:5173 — el backend solo acepta CORS desde ese puerto
 npx tsc -b       # chequeo de tipos
 npm run build    # compila a dist/ con .env.production (URL de producción)
+npm run e2e:preparar   # base SQLite desechable + compilación de prueba (carpeta temporal)
+npm run e2e:capturas   # (con e2e:api y e2e:web en segundo plano) capturas y errores de consola/CSP
+npm run e2e:sesion     # cerrar sesión borra lo local y revoca el token
+npm run e2e:a11y       # axe-core WCAG 2.2 AA en claro y oscuro
 ```
+
+La skill `verificar` (`.claude/skills/verificar`) encadena todo eso; `desplegar-uparaula`, en
+el backend, publica en Hostinger. Los scripts de navegador viven en `tests/e2e/`.
 
 Si el puerto 5173 está ocupado, Vite salta al 5174 y el login falla por CORS.
 Libera el puerto en vez de cambiar la configuración.
