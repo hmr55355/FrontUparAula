@@ -60,9 +60,9 @@ export function Copies() {
 
       <div className="flex flex-wrap gap-2">
         <div className="w-48">
-          <SearchableSelect value={groupId} onChange={setGroupId} options={(groups ?? []).map((g) => ({ id: g.id, label: g.name }))} />
+          <SearchableSelect aria-label="Grupo" value={groupId} onChange={setGroupId} options={(groups ?? []).map((g) => ({ id: g.id, label: g.name }))} />
         </div>
-        <select
+        <select aria-label="Período"
           className="h-10 rounded-md border border-input bg-transparent px-2 text-sm"
           value={periodId}
           onChange={(e) => setPeriodId(e.target.value ? Number(e.target.value) : '')}

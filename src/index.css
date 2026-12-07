@@ -19,15 +19,16 @@
     --destructive-foreground: 0 0% 100%;
     --radius: 0.6rem;
 
-    /* Semáforo de notas y asistencia (gradeHelpers.ts / attendanceHelpers.ts) */
+    /* Semáforo de notas y asistencia (gradeHelpers.ts / attendanceHelpers.ts).
+       Cada texto pasa 4,5:1 sobre su fondo (axe-core, 2026-12-07). */
     --grade-empty-bg: #ffffff;
-    --grade-empty-text: #9ca3af;
+    --grade-empty-text: #6b7280;
     --grade-fail-bg: #ffcdd2;
-    --grade-fail-text: #c62828;
+    --grade-fail-text: #b71c1c;
     --grade-warn-bg: #fff9c4;
-    --grade-warn-text: #e65100;
+    --grade-warn-text: #9a3a00;
     --grade-pass-bg: #c8e6c9;
-    --grade-pass-text: #2e7d32;
+    --grade-pass-text: #1b5e20;
     --grade-level-text-mix: #000000;
     --att-justified-bg: #dcedc8;
     --att-justified-text: #33691e;
@@ -51,7 +52,7 @@
     --destructive-foreground: 0 0% 100%;
 
     --grade-empty-bg: hsl(222 22% 11%);
-    --grade-empty-text: #6b7280;
+    --grade-empty-text: #9ca3af;
     --grade-fail-bg: #4a1d22;
     --grade-fail-text: #fca5a5;
     --grade-warn-bg: #45390f;
@@ -75,5 +76,20 @@
 
   h1, h2, h3, h4, h5, h6 {
     @apply font-heading;
+  }
+}
+
+/* El azul de marca (#1565C0) sirve de fondo de botón con letra blanca, pero como texto sobre el
+   fondo oscuro no llega a 4,5:1 (3,0). En modo oscuro, el texto azul usa un azul claro. */
+@layer utilities {
+  .dark .text-primary,
+  .dark .hover\:text-primary:hover {
+    color: #8ab4f8;
+  }
+
+  /* Lo mismo con el rojo: sirve de fondo con letra blanca, pero como texto en oscuro se pierde. */
+  .dark .text-danger,
+  .dark .text-destructive {
+    color: #f87171;
   }
 }

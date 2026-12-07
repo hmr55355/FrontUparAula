@@ -91,7 +91,7 @@ export function Participations() {
             {activeCourse?.groupName} — {activeCourse?.subjectName}
           </p>
         </div>
-        <select
+        <select aria-label="Período"
           className="h-9 rounded-md border border-input bg-transparent px-2 text-sm"
           value={periodId ?? ''}
           onChange={(e) => setPeriodId(Number(e.target.value))}

@@ -125,7 +125,7 @@ export function ScheduleBlockDialog({
         <div className="flex flex-col gap-3">
           <div className="space-y-1">
             <Label>Curso</Label>
-            <select
+            <select aria-label="Curso"
               className="h-12 w-full rounded-md border border-input bg-transparent px-3"
               value={groupSubjectId}
               onChange={(e) => setGroupSubjectId(Number(e.target.value))}
@@ -143,7 +143,7 @@ export function ScheduleBlockDialog({
 
           <div className="space-y-1">
             <Label>Día</Label>
-            <select
+            <select aria-label="Día"
               className="h-12 w-full rounded-md border border-input bg-transparent px-3"
               value={dayOfWeek}
               onChange={(e) => setDayOfWeek(Number(e.target.value))}
@@ -160,7 +160,7 @@ export function ScheduleBlockDialog({
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1">
                 <Label>Desde el bloque</Label>
-                <select
+                <select aria-label="Desde el bloque"
                   className="h-12 w-full rounded-md border border-input bg-transparent px-3"
                   value={startBlockIndex}
                   onChange={(e) => {
@@ -179,7 +179,7 @@ export function ScheduleBlockDialog({
               </div>
               <div className="space-y-1">
                 <Label>Hasta el bloque</Label>
-                <select
+                <select aria-label="Hasta el bloque"
                   className="h-12 w-full rounded-md border border-input bg-transparent px-3"
                   value={endBlockIndex}
                   onChange={(e) => setEndTime(classBlocks[Number(e.target.value)].end_time.slice(0, 5))}
@@ -198,22 +198,22 @@ export function ScheduleBlockDialog({
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1">
               <Label>Hora inicio</Label>
-              <Input type="time" value={startTime} onChange={(e) => setStartTime(e.target.value)} />
+              <Input aria-label="Hora inicio" type="time" value={startTime} onChange={(e) => setStartTime(e.target.value)} />
             </div>
             <div className="space-y-1">
               <Label>Hora fin</Label>
-              <Input type="time" value={endTime} onChange={(e) => setEndTime(e.target.value)} />
+              <Input aria-label="Hora fin" type="time" value={endTime} onChange={(e) => setEndTime(e.target.value)} />
             </div>
           </div>
 
           <div className="space-y-1">
             <Label>Salón (opcional)</Label>
-            <Input value={classroom} onChange={(e) => setClassroom(e.target.value)} placeholder="Salón 10-01" />
+            <Input aria-label="Salón (opcional)" value={classroom} onChange={(e) => setClassroom(e.target.value)} placeholder="Salón 10-01" />
           </div>
 
           <div className="space-y-1">
             <Label>Etiqueta (opcional)</Label>
-            <Input value={blockLabel} onChange={(e) => setBlockLabel(e.target.value)} placeholder="1ra hora" />
+            <Input aria-label="Etiqueta (opcional)" value={blockLabel} onChange={(e) => setBlockLabel(e.target.value)} placeholder="1ra hora" />
           </div>
         </div>
 

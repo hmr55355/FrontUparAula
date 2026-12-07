@@ -84,16 +84,16 @@ export function ParentDialog({
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1">
               <Label>Nombre</Label>
-              <Input value={firstName} onChange={(e) => setFirstName(e.target.value)} />
+              <Input aria-label="Nombre" value={firstName} onChange={(e) => setFirstName(e.target.value)} />
             </div>
             <div className="space-y-1">
               <Label>Apellido</Label>
-              <Input value={lastName} onChange={(e) => setLastName(e.target.value)} />
+              <Input aria-label="Apellido" value={lastName} onChange={(e) => setLastName(e.target.value)} />
             </div>
           </div>
           <div className="space-y-1">
             <Label>Parentesco</Label>
-            <select
+            <select aria-label="Parentesco"
               className="h-12 w-full rounded-md border border-input bg-transparent px-3"
               value={relationship}
               onChange={(e) => setRelationship(e.target.value as ParentRelationship)}
@@ -108,31 +108,31 @@ export function ParentDialog({
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1">
               <Label>Teléfono</Label>
-              <Input type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} />
+              <Input aria-label="Teléfono" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} />
             </div>
             <div className="space-y-1">
               <Label>Otro teléfono (opcional)</Label>
-              <Input type="tel" value={phoneAlt} onChange={(e) => setPhoneAlt(e.target.value)} />
+              <Input aria-label="Otro teléfono (opcional)" type="tel" value={phoneAlt} onChange={(e) => setPhoneAlt(e.target.value)} />
             </div>
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1">
               <Label>Correo (opcional)</Label>
-              <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+              <Input aria-label="Correo (opcional)" type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
             </div>
             <div className="space-y-1">
               <Label>Documento (opcional)</Label>
-              <Input inputMode="numeric" value={documentNumber} onChange={(e) => setDocumentNumber(e.target.value)} />
+              <Input aria-label="Documento (opcional)" inputMode="numeric" value={documentNumber} onChange={(e) => setDocumentNumber(e.target.value)} />
             </div>
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1">
               <Label>Dirección (opcional)</Label>
-              <Input value={address} onChange={(e) => setAddress(e.target.value)} />
+              <Input aria-label="Dirección (opcional)" value={address} onChange={(e) => setAddress(e.target.value)} />
             </div>
             <div className="space-y-1">
               <Label>Ocupación (opcional)</Label>
-              <Input value={occupation} onChange={(e) => setOccupation(e.target.value)} />
+              <Input aria-label="Ocupación (opcional)" value={occupation} onChange={(e) => setOccupation(e.target.value)} />
             </div>
           </div>
           {!parent && (

@@ -1,5 +1,5 @@
 // Accesibilidad (WCAG 2.2 AA) con axe-core en cada pantalla, en celular, en claro y en oscuro.
-// Imprime las reglas incumplidas y falla si hay alguna.
+// Imprime las reglas incumplidas y falla si hay alguna. Con DETALLE=1, el HTML de cada elemento.
 import { AxeBuilder } from '@axe-core/playwright'
 import { BASE, VIEWPORTS, launch, loginState, screensFor, setPrefs } from './lib.mjs'
 
@@ -12,8 +12,12 @@ async function scan(page, label) {
   const result = await new AxeBuilder({ page }).withTags(TAGS).analyze()
 
   for (const violation of result.violations) {
-    const entry = found.get(violation.id) ?? { impact: violation.impact, help: violation.help, where: new Set(), samples: [] }
+    const entry = found.get(violation.id) ?? { impact: violation.impact, help: violation.help, where: new Set(), samples: [], html: new Map() }
     entry.where.add(label)
+    for (const node of violation.nodes) {
+      const html = node.html.replace(/\s+/g, ' ').slice(0, 220)
+      if (!entry.html.has(html)) entry.html.set(html, `${label}${node.any[0]?.message ? ' — ' + node.any[0].message : ''}`)
+    }
     for (const node of violation.nodes.slice(0, 2)) {
       if (entry.samples.length < 4) entry.samples.push(`${label}: ${node.target.join(' ')}`)
     }
@@ -56,6 +60,8 @@ const order = { critical: 0, serious: 1, moderate: 2, minor: 3 }
 for (const [id, entry] of [...found].sort((a, b) => order[a[1].impact] - order[b[1].impact])) {
   console.log(`\n[${entry.impact}] ${id}: ${entry.help}\n  en: ${[...entry.where].join(', ')}`)
   entry.samples.forEach((sample) => console.log('   - ' + sample))
+  // DETALLE=1 muestra cada elemento distinto con falla, para encontrarlo en el código.
+  if (process.env.DETALLE) for (const [html, where] of entry.html) console.log(`     · ${html}\n       (${where})`)
 }
 
 console.log(`\nReglas con fallas: ${found.size}`)

@@ -59,7 +59,7 @@ export function Students() {
             >
               {g.name}
               {g.is_director && ' ★'}
-              <span className="ml-1 text-xs opacity-70">{g.student_count}</span>
+              <span className="ml-1 text-xs">{g.student_count}</span>
             </button>
           ))}
         </div>

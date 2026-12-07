@@ -86,7 +86,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
             {isDark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
           </Button>
           <NotificationBell />
-          <NavLink to="/profile" className="flex items-center gap-2 rounded-md px-2 py-1 hover:bg-muted">
+          <NavLink to="/profile" aria-label={`Mi perfil: ${user?.name ?? ''}`} className="flex items-center gap-2 rounded-md px-2 py-1 hover:bg-muted">
             {avatarUrl ? (
               <img src={avatarUrl} alt="" className="h-7 w-7 rounded-full border object-cover" />
             ) : (

@@ -218,7 +218,7 @@ export function NewChargeDialog({
 
           <div className="space-y-1">
             <Label>Descripción</Label>
-            <Input
+            <Input aria-label="Descripción"
               placeholder={`Ej: "${CHARGE_CONCEPTS[concept].example}"`}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
@@ -229,17 +229,17 @@ export function NewChargeDialog({
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1">
                 <Label>Cantidad de copias</Label>
-                <Input type="number" min="1" value={quantity} onChange={(e) => setQuantity(e.target.value)} />
+                <Input aria-label="Cantidad de copias" type="number" min="1" value={quantity} onChange={(e) => setQuantity(e.target.value)} />
               </div>
               <div className="space-y-1">
                 <Label>Precio por copia (COP)</Label>
-                <Input type="number" min="0" value={unitPrice} onChange={(e) => setUnitPrice(e.target.value)} />
+                <Input aria-label="Precio por copia (COP)" type="number" min="0" value={unitPrice} onChange={(e) => setUnitPrice(e.target.value)} />
               </div>
             </div>
           ) : (
             <div className="space-y-1">
               <Label>Valor por estudiante (COP)</Label>
-              <Input type="number" min="0" value={unitPrice} onChange={(e) => setUnitPrice(e.target.value)} />
+              <Input aria-label="Valor por estudiante (COP)" type="number" min="0" value={unitPrice} onChange={(e) => setUnitPrice(e.target.value)} />
             </div>
           )}
 
@@ -256,12 +256,12 @@ export function NewChargeDialog({
 
           <div className="space-y-1">
             <Label>Fecha del cobro</Label>
-            <Input type="date" value={chargeDate} onChange={(e) => setChargeDate(e.target.value)} />
+            <Input aria-label="Fecha del cobro" type="date" value={chargeDate} onChange={(e) => setChargeDate(e.target.value)} />
           </div>
 
           <div className="space-y-1">
             <Label>Notas (opcional)</Label>
-            <textarea
+            <textarea aria-label="Notas (opcional)"
               className="min-h-[60px] w-full rounded-md border border-input bg-transparent px-3 py-2"
               value={notes}
               onChange={(e) => setNotes(e.target.value)}

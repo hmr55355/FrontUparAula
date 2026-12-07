@@ -109,7 +109,7 @@ export function Schedule() {
         </div>
         <div className="flex flex-wrap gap-2">
           <div className="flex items-center gap-1 rounded-md border px-2">
-            <select
+            <select aria-label="Copiar el horario del día"
               className="h-9 bg-transparent text-sm"
               value={duplicateFrom}
               onChange={(e) => setDuplicateFrom(Number(e.target.value))}
@@ -121,7 +121,7 @@ export function Schedule() {
               ))}
             </select>
             <span className="text-sm text-muted-foreground">→</span>
-            <select
+            <select aria-label="Al día"
               className="h-9 bg-transparent text-sm"
               value={duplicateTo}
               onChange={(e) => setDuplicateTo(Number(e.target.value))}

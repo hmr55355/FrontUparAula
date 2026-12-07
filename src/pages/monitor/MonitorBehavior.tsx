@@ -55,7 +55,7 @@ export function MonitorBehavior() {
         <CardContent className="flex flex-col gap-3 py-4">
           <div className="space-y-1">
             <Label>Estudiante</Label>
-            <SearchableSelect
+            <SearchableSelect aria-label="Estudiante"
               value={studentId}
               onChange={setStudentId}
               options={(data?.students ?? []).map((s) => ({ id: s.id, label: `${s.last_name} ${s.first_name}` }))}

@@ -161,11 +161,11 @@ export function BulkColumnGradeDialog({
             <div className="grid grid-cols-[1fr_100px] gap-2">
               <div className="space-y-1">
                 <Label className="text-xs">Nombre</Label>
-                <Input value={name} onChange={(e) => setName(e.target.value)} />
+                <Input aria-label="Nombre" value={name} onChange={(e) => setName(e.target.value)} />
               </div>
               <div className="space-y-1">
                 <Label className="text-xs">Encabezado</Label>
-                <Input maxLength={8} value={shortName} onChange={(e) => setShortName(e.target.value)} />
+                <Input aria-label="Encabezado" maxLength={8} value={shortName} onChange={(e) => setShortName(e.target.value)} />
               </div>
             </div>
             {nameChanged && (

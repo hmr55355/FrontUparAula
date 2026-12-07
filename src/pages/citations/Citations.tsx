@@ -78,7 +78,7 @@ export function Citations() {
         </Button>
       </div>
 
-      <select
+      <select aria-label="Filtrar por estado"
         className="h-10 w-fit rounded-md border border-input bg-transparent px-2 text-sm"
         value={statusFilter}
         onChange={(e) => setStatusFilter(e.target.value as CitationStatus | '')}

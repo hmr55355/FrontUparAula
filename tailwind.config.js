@@ -25,7 +25,7 @@ export default {
         },
         success: '#2E7D32',
         warning: '#F57C00',
-        danger: '#C62828',
+        danger: '#B71C1C',
         surface: '#FFFFFF',
         card: {
           DEFAULT: 'hsl(var(--card))',

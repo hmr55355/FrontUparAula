@@ -24,6 +24,7 @@ export function SearchableSelect({
   placeholder = 'Selecciona...',
   disabled = false,
   emptyMessage = 'Sin resultados.',
+  'aria-label': ariaLabel,
 }: {
   value: number | ''
   onChange: (id: number) => void
@@ -31,6 +32,8 @@ export function SearchableSelect({
   placeholder?: string
   disabled?: boolean
   emptyMessage?: string
+  /** Lo que se elige ("Estudiante"): el lector de pantalla lo anuncia junto con lo elegido. */
+  'aria-label'?: string
 }) {
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
@@ -43,6 +46,9 @@ export function SearchableSelect({
       <button
         type="button"
         disabled={disabled}
+        aria-label={ariaLabel ? `${ariaLabel}: ${selected?.label ?? placeholder}` : undefined}
+        aria-expanded={open}
+        aria-haspopup="listbox"
         onClick={() => setOpen((v) => !v)}
         className="flex h-12 w-full items-center justify-between rounded-md border border-input bg-transparent px-3 text-sm disabled:cursor-not-allowed disabled:opacity-50"
       >
@@ -59,6 +65,7 @@ export function SearchableSelect({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Buscar..."
+              aria-label={ariaLabel ? `Buscar ${ariaLabel.toLowerCase()}` : 'Buscar'}
               className="w-full border-b bg-transparent px-3 py-2 text-sm outline-none"
             />
             <div className="max-h-60 overflow-y-auto p-1">

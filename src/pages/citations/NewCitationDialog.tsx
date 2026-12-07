@@ -182,7 +182,7 @@ export function NewCitationDialog({
         <div className="flex flex-col gap-3">
           <div className="space-y-1">
             <Label>Estudiante</Label>
-            <SearchableSelect
+            <SearchableSelect aria-label="Estudiante"
               value={studentId}
               onChange={setStudentId}
               disabled={!!presetStudentId || isEdit}
@@ -196,7 +196,7 @@ export function NewCitationDialog({
               <Label>Acudiente</Label>
               {!addingParent ? (
                 <div className="flex gap-2">
-                  <select
+                  <select aria-label="Acudiente"
                     className="h-12 w-full rounded-md border border-input bg-transparent px-3"
                     value={parentId}
                     onChange={(e) => setParentId(Number(e.target.value))}
@@ -227,7 +227,7 @@ export function NewCitationDialog({
                     />
                   </div>
                   <div className="grid grid-cols-2 gap-2">
-                    <select
+                    <select aria-label="Parentesco"
                       className="h-10 rounded-md border border-input bg-transparent px-2"
                       value={newParent.relationship}
                       onChange={(e) => setNewParent((p) => ({ ...p, relationship: e.target.value as ParentRelationship }))}
@@ -259,7 +259,7 @@ export function NewCitationDialog({
 
           <div className="space-y-1">
             <Label>Tipo</Label>
-            <select
+            <select aria-label="Tipo"
               className="h-12 w-full rounded-md border border-input bg-transparent px-3"
               value={citationType}
               onChange={(e) => setCitationType(e.target.value as CitationType)}
@@ -274,7 +274,7 @@ export function NewCitationDialog({
 
           <div className="space-y-1">
             <Label>Motivo</Label>
-            <textarea
+            <textarea aria-label="Motivo"
               className="min-h-[70px] w-full rounded-md border border-input bg-transparent px-3 py-2"
               value={reason}
               onChange={(e) => setReason(e.target.value)}
@@ -284,17 +284,17 @@ export function NewCitationDialog({
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1">
               <Label>Fecha y hora programada</Label>
-              <Input type="datetime-local" value={scheduledDate} onChange={(e) => setScheduledDate(e.target.value)} />
+              <Input aria-label="Fecha y hora programada" type="datetime-local" value={scheduledDate} onChange={(e) => setScheduledDate(e.target.value)} />
             </div>
             <div className="space-y-1">
               <Label>Lugar</Label>
-              <Input value={location} onChange={(e) => setLocation(e.target.value)} placeholder="Coordinación" />
+              <Input aria-label="Lugar" value={location} onChange={(e) => setLocation(e.target.value)} placeholder="Coordinación" />
             </div>
           </div>
 
           <div className="space-y-1">
             <Label>Método de notificación</Label>
-            <select
+            <select aria-label="Método de notificación"
               className="h-12 w-full rounded-md border border-input bg-transparent px-3"
               value={notificationMethod}
               onChange={(e) => setNotificationMethod(e.target.value as NotificationMethod)}

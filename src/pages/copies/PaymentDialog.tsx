@@ -143,15 +143,15 @@ export function PaymentDialog({
         <div className="flex flex-col gap-3">
           <div className="space-y-1">
             <Label>Monto a registrar</Label>
-            <Input type="number" min="0" value={amount} onChange={(e) => setAmount(e.target.value)} />
+            <Input aria-label="Monto a registrar" type="number" min="0" value={amount} onChange={(e) => setAmount(e.target.value)} />
           </div>
           <div className="space-y-1">
             <Label>Fecha de pago</Label>
-            <Input type="date" value={paymentDate} onChange={(e) => setPaymentDate(e.target.value)} />
+            <Input aria-label="Fecha de pago" type="date" value={paymentDate} onChange={(e) => setPaymentDate(e.target.value)} />
           </div>
           <div className="space-y-1">
             <Label>Notas (opcional)</Label>
-            <Input value={notes} onChange={(e) => setNotes(e.target.value)} />
+            <Input aria-label="Notas (opcional)" value={notes} onChange={(e) => setNotes(e.target.value)} />
           </div>
 
           <div className="flex flex-wrap gap-2">

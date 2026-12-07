@@ -42,14 +42,15 @@ description: "Verifica UparAula en un navegador real: tipos, lint, capturas de c
 
 6. Apaga los dos servidores con TaskStop.
 
-## Accesibilidad: estado conocido
+## Accesibilidad
 
-El 2026-12-07, la primera corrida encontró 10 reglas incumplidas que ya estaban en la app, entre ellas:
-- listas desplegables y campos sin etiqueta;
-- enlaces que solo tienen ícono;
-- contraste en modo oscuro.
+Desde el 2026-12-07, `e2e:a11y` da 0 reglas incumplidas en todas las pantallas, en claro y en oscuro. Cualquier falla nueva se corrige antes de publicar. Con `DETALLE=1 npm run e2e:a11y` se ve el HTML de cada elemento con falla.
 
-Hasta que se corrijan, `e2e:a11y` termina con error. Compara con esa lista: lo importante es **no agregar reglas nuevas** y no sumar pantallas a las existentes.
+Lo que más se repetía, para no volver a caer en ello:
+- un `<Label>` sin `htmlFor` no nombra el campo: el `<select>` o `<Input>` necesita `id` (con `htmlFor`) o `aria-label`;
+- un enlace que solo tiene ícono o foto necesita `aria-label`;
+- el azul `primary` y el rojo `danger` sirven de fondo, pero como texto en oscuro se corrigen en `index.css`;
+- los títulos de tarjeta son `h2`, bajo el `h1` de la página.
 
 ## Qué reportar
 

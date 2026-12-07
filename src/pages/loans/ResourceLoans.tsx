@@ -115,7 +115,7 @@ export function ResourceLoans() {
             )}
           >
             {f.label}
-            {f.count && summary && <span className="ml-1 text-xs opacity-70">{summary[f.count]}</span>}
+            {f.count && summary && <span className="ml-1 text-xs">{summary[f.count]}</span>}
           </button>
         ))}
       </div>

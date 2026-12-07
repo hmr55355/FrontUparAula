@@ -190,12 +190,12 @@ export function NewHomeworkDialog({
         <div className="flex flex-col gap-3">
           <div className="space-y-1">
             <Label>Título</Label>
-            <Input value={title} onChange={(e) => setTitle(e.target.value)} />
+            <Input aria-label="Título" value={title} onChange={(e) => setTitle(e.target.value)} />
           </div>
 
           <div className="space-y-1">
             <Label>Descripción (opcional)</Label>
-            <textarea
+            <textarea aria-label="Descripción (opcional)"
               className="min-h-[70px] w-full rounded-md border border-input bg-transparent px-3 py-2"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
@@ -205,22 +205,22 @@ export function NewHomeworkDialog({
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1">
               <Label>Fecha de asignación</Label>
-              <Input type="date" value={assignedDate} onChange={(e) => setAssignedDate(e.target.value)} />
+              <Input aria-label="Fecha de asignación" type="date" value={assignedDate} onChange={(e) => setAssignedDate(e.target.value)} />
             </div>
             <div className="space-y-1">
               <Label>Fecha de entrega</Label>
-              <Input type="date" value={dueDate} onChange={(e) => setDueDate(e.target.value)} />
+              <Input aria-label="Fecha de entrega" type="date" value={dueDate} onChange={(e) => setDueDate(e.target.value)} />
             </div>
           </div>
 
           <div className="space-y-1">
             <Label>Puntaje máximo</Label>
-            <Input type="number" step="0.1" value={maxScore} onChange={(e) => setMaxScore(e.target.value)} />
+            <Input aria-label="Puntaje máximo" type="number" step="0.1" value={maxScore} onChange={(e) => setMaxScore(e.target.value)} />
           </div>
 
           <div className="space-y-1">
             <Label>Notas internas (opcional)</Label>
-            <Input value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Solo las ves tú" />
+            <Input aria-label="Notas internas (opcional)" value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Solo las ves tú" />
           </div>
 
           {isEdit ? (
@@ -241,7 +241,7 @@ export function NewHomeworkDialog({
             <div className="flex flex-col gap-2 rounded-md border p-2">
               <div className="space-y-1">
                 <Label>Sección de la planilla</Label>
-                <select
+                <select aria-label="Sección de la planilla"
                   className="h-12 w-full rounded-md border border-input bg-transparent px-3"
                   value={gradeSectionId}
                   onChange={(e) => setGradeSectionId(Number(e.target.value))}

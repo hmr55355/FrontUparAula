@@ -355,7 +355,7 @@ export function WorkGroupsDialog({
           <div className="flex items-end gap-1">
             <div className="space-y-1">
               <Label className="text-xs">Por equipo</Label>
-              <Input
+              <Input aria-label="Por equipo"
                 className="h-9 w-16"
                 inputMode="numeric"
                 value={groupSize}

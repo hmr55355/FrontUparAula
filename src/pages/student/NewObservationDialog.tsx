@@ -83,7 +83,7 @@ export function NewObservationDialog({
         <div className="flex flex-col gap-3">
           <div className="space-y-1">
             <Label>Estudiante</Label>
-            <SearchableSelect
+            <SearchableSelect aria-label="Estudiante"
               value={studentId}
               onChange={setStudentId}
               disabled={!!presetStudentId}
@@ -94,7 +94,7 @@ export function NewObservationDialog({
 
           <div className="space-y-1">
             <Label>Tipo</Label>
-            <select
+            <select aria-label="Tipo"
               className="h-12 w-full rounded-md border border-input bg-transparent px-3"
               value={type}
               onChange={(e) => setType(e.target.value as ObservationType)}
@@ -109,7 +109,7 @@ export function NewObservationDialog({
 
           <div className="space-y-1">
             <Label>Contenido</Label>
-            <textarea
+            <textarea aria-label="Contenido"
               className="min-h-[100px] w-full rounded-md border border-input bg-transparent px-3 py-2"
               value={content}
               onChange={(e) => setContent(e.target.value)}

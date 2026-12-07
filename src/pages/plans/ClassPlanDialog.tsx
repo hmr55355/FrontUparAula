@@ -115,12 +115,12 @@ export function ClassPlanDialog({
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1">
               <Label>Fecha</Label>
-              <Input type="date" value={date} onChange={(e) => setDate(e.target.value)} disabled={isEditing} />
+              <Input aria-label="Fecha" type="date" value={date} onChange={(e) => setDate(e.target.value)} disabled={isEditing} />
             </div>
             {isEditing && (
               <div className="space-y-1">
                 <Label>Estado</Label>
-                <select
+                <select aria-label="Estado"
                   className="h-12 w-full rounded-md border border-input bg-transparent px-3"
                   value={status}
                   onChange={(e) => setStatus(e.target.value as ClassPlanStatus)}
@@ -137,12 +137,12 @@ export function ClassPlanDialog({
 
           <div className="space-y-1">
             <Label>Tema de la clase</Label>
-            <Input value={topic} onChange={(e) => setTopic(e.target.value)} />
+            <Input aria-label="Tema de la clase" value={topic} onChange={(e) => setTopic(e.target.value)} />
           </div>
 
           <div className="space-y-1">
             <Label>Objetivos</Label>
-            <textarea
+            <textarea aria-label="Objetivos"
               className="min-h-[60px] w-full rounded-md border border-input bg-transparent px-3 py-2"
               value={objectives}
               onChange={(e) => setObjectives(e.target.value)}
@@ -151,7 +151,7 @@ export function ClassPlanDialog({
 
           <div className="space-y-1">
             <Label>Actividades planeadas</Label>
-            <textarea
+            <textarea aria-label="Actividades planeadas"
               className="min-h-[60px] w-full rounded-md border border-input bg-transparent px-3 py-2"
               value={activities}
               onChange={(e) => setActivities(e.target.value)}
@@ -160,7 +160,7 @@ export function ClassPlanDialog({
 
           <div className="space-y-1">
             <Label>Recursos necesarios</Label>
-            <textarea
+            <textarea aria-label="Recursos necesarios"
               className="min-h-[60px] w-full rounded-md border border-input bg-transparent px-3 py-2"
               value={resources}
               onChange={(e) => setResources(e.target.value)}
@@ -174,7 +174,7 @@ export function ClassPlanDialog({
 
               <div className="space-y-1">
                 <Label>Qué se hizo realmente</Label>
-                <textarea
+                <textarea aria-label="Qué se hizo realmente"
                   className="min-h-[60px] w-full rounded-md border border-input bg-transparent px-3 py-2"
                   value={whatWasDone}
                   onChange={(e) => setWhatWasDone(e.target.value)}
@@ -184,7 +184,7 @@ export function ClassPlanDialog({
 
               <div className="space-y-1">
                 <Label>Pendiente para la próxima clase</Label>
-                <textarea
+                <textarea aria-label="Pendiente para la próxima clase"
                   className="min-h-[60px] w-full rounded-md border border-input bg-transparent px-3 py-2"
                   value={pending}
                   onChange={(e) => setPending(e.target.value)}
@@ -198,7 +198,7 @@ export function ClassPlanDialog({
 
               <div className="space-y-1">
                 <Label>Tarea asignada (opcional)</Label>
-                <textarea
+                <textarea aria-label="Tarea asignada (opcional)"
                   className="min-h-[50px] w-full rounded-md border border-input bg-transparent px-3 py-2"
                   value={homeworkAssigned}
                   onChange={(e) => setHomeworkAssigned(e.target.value)}
@@ -207,7 +207,7 @@ export function ClassPlanDialog({
 
               <div className="space-y-1">
                 <Label>Nota rápida de asistencia (opcional)</Label>
-                <Input
+                <Input aria-label="Nota rápida de asistencia (opcional)"
                   placeholder='Ej: "28 de 32 asistieron"'
                   value={attendanceNote}
                   onChange={(e) => setAttendanceNote(e.target.value)}
@@ -216,7 +216,7 @@ export function ClassPlanDialog({
 
               <div className="space-y-1">
                 <Label>Notas generales</Label>
-                <textarea
+                <textarea aria-label="Notas generales"
                   className="min-h-[50px] w-full rounded-md border border-input bg-transparent px-3 py-2"
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}

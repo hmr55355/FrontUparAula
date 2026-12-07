@@ -91,17 +91,17 @@ export function StudentFormDialog({
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1">
               <Label>Apellidos</Label>
-              <Input value={form.last_name} onChange={(e) => set({ last_name: e.target.value })} />
+              <Input aria-label="Apellidos" value={form.last_name} onChange={(e) => set({ last_name: e.target.value })} />
             </div>
             <div className="space-y-1">
               <Label>Nombres</Label>
-              <Input value={form.first_name} onChange={(e) => set({ first_name: e.target.value })} />
+              <Input aria-label="Nombres" value={form.first_name} onChange={(e) => set({ first_name: e.target.value })} />
             </div>
           </div>
           <div className="grid grid-cols-[1fr_1fr] gap-3">
             <div className="space-y-1">
               <Label>Tipo de documento</Label>
-              <select
+              <select aria-label="Tipo de documento"
                 className="h-12 w-full rounded-md border border-input bg-transparent px-3 text-sm"
                 value={form.document_type}
                 onChange={(e) => set({ document_type: e.target.value as DocumentType })}
@@ -115,17 +115,17 @@ export function StudentFormDialog({
             </div>
             <div className="space-y-1">
               <Label>Número</Label>
-              <Input inputMode="numeric" value={form.document_number} onChange={(e) => set({ document_number: e.target.value })} />
+              <Input aria-label="Número" inputMode="numeric" value={form.document_number} onChange={(e) => set({ document_number: e.target.value })} />
             </div>
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1">
               <Label>Fecha de nacimiento</Label>
-              <Input type="date" max={localDateString()} value={form.birthdate} onChange={(e) => set({ birthdate: e.target.value })} />
+              <Input aria-label="Fecha de nacimiento" type="date" max={localDateString()} value={form.birthdate} onChange={(e) => set({ birthdate: e.target.value })} />
             </div>
             <div className="space-y-1">
               <Label>Sexo</Label>
-              <select
+              <select aria-label="Sexo"
                 className="h-12 w-full rounded-md border border-input bg-transparent px-3 text-sm"
                 value={form.gender}
                 onChange={(e) => set({ gender: e.target.value as Gender | '' })}
@@ -140,21 +140,21 @@ export function StudentFormDialog({
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1">
               <Label>Teléfono (opcional)</Label>
-              <Input type="tel" value={form.phone} onChange={(e) => set({ phone: e.target.value })} />
+              <Input aria-label="Teléfono (opcional)" type="tel" value={form.phone} onChange={(e) => set({ phone: e.target.value })} />
             </div>
             <div className="space-y-1">
               <Label>Correo (opcional)</Label>
-              <Input type="email" value={form.email} onChange={(e) => set({ email: e.target.value })} />
+              <Input aria-label="Correo (opcional)" type="email" value={form.email} onChange={(e) => set({ email: e.target.value })} />
             </div>
           </div>
           <div className="space-y-1">
             <Label>Dirección (opcional)</Label>
-            <Input value={form.address} onChange={(e) => set({ address: e.target.value })} />
+            <Input aria-label="Dirección (opcional)" value={form.address} onChange={(e) => set({ address: e.target.value })} />
           </div>
           {!student && (
             <div className="space-y-1">
               <Label>Fecha de matrícula</Label>
-              <Input type="date" value={enrollmentDate} onChange={(e) => setEnrollmentDate(e.target.value)} />
+              <Input aria-label="Fecha de matrícula" type="date" value={enrollmentDate} onChange={(e) => setEnrollmentDate(e.target.value)} />
             </div>
           )}
         </div>

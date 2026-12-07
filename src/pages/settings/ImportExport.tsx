@@ -91,8 +91,8 @@ export function ImportExport() {
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-3">
-          <SearchableSelect value={groupId} onChange={setGroupId} options={(groups ?? []).map((g) => ({ id: g.id, label: g.name }))} />
-          <input type="file" accept=".xlsx" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
+          <SearchableSelect aria-label="Grupo" value={groupId} onChange={setGroupId} options={(groups ?? []).map((g) => ({ id: g.id, label: g.name }))} />
+          <input type="file" accept=".xlsx" aria-label="Archivo de Excel (.xlsx)" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
           <Button size="sm" variant="outline" className="w-fit" onClick={runImport} disabled={importing}>
             {importing ? 'Importando...' : 'Importar'}
           </Button>
@@ -111,7 +111,7 @@ export function ImportExport() {
           <CardDescription>Descarga un JSON con grupos, materias, estudiantes y calificaciones del año</CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-3">
-          <select
+          <select aria-label="Año lectivo"
             className="h-10 w-full rounded-md border border-input bg-transparent px-2 text-sm"
             value={yearId}
             onChange={(e) => setYearId(Number(e.target.value))}

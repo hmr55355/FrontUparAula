@@ -128,7 +128,7 @@ export function Attendance() {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <Input type="date" value={date} onChange={(e) => setDate(e.target.value)} className="w-auto" />
+          <Input type="date" aria-label="Fecha de la asistencia" value={date} onChange={(e) => setDate(e.target.value)} className="w-auto" />
           <Button variant="outline" size="sm" asChild>
             <Link to="/attendance/sheet">
               <Table2 className="h-4 w-4" /> Planilla

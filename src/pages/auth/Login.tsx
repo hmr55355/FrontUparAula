@@ -70,7 +70,7 @@ export function Login() {
       </form>
       <p className="mt-6 text-center text-sm text-muted-foreground">
         ¿No tienes cuenta?{' '}
-        <Link to="/register" className="text-primary hover:underline">
+        <Link to="/register" className="text-primary underline underline-offset-2">
           Crea una aquí
         </Link>
       </p>

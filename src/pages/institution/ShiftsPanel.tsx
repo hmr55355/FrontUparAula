@@ -201,7 +201,7 @@ function ShiftCard({ shift, institutionId, canDelete }: { shift: Shift; institut
                 className="h-9 w-32"
                 aria-label="Fin"
               />
-              <select
+              <select aria-label="Tipo de bloque"
                 className="h-9 rounded-md border border-input bg-transparent px-2 text-sm"
                 value={block.type}
                 onChange={(e) => update(index, { type: e.target.value as ClassBlock['type'] })}

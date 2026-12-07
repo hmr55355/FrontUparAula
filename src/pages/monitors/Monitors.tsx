@@ -152,7 +152,7 @@ function ManageMonitors() {
         <CardContent className="flex flex-col gap-3">
           <div className="space-y-1">
             <Label>Estudiante</Label>
-            <SearchableSelect
+            <SearchableSelect aria-label="Estudiante"
               value={studentId}
               onChange={setStudentId}
               options={(students ?? []).map((s) => ({ id: s.id, label: `${s.last_name} ${s.first_name}` }))}

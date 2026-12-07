@@ -99,7 +99,7 @@ export function ObservationDetailDialog({
           </div>
         ) : (
           <div className="flex flex-col gap-3">
-            <select
+            <select aria-label="Tipo"
               className="h-12 w-full rounded-md border border-input bg-transparent px-3"
               value={type}
               onChange={(e) => setType(e.target.value as ObservationType)}

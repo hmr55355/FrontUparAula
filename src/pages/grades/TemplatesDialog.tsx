@@ -87,7 +87,7 @@ export function TemplatesDialog({
           </p>
           <div className="space-y-1">
             <Label className="text-xs">Nombre</Label>
-            <Input value={name} placeholder="Matemáticas 4 secciones" onChange={(e) => setName(e.target.value)} />
+            <Input aria-label="Nombre" value={name} placeholder="Matemáticas 4 secciones" onChange={(e) => setName(e.target.value)} />
           </div>
           <label className="flex items-center gap-2 text-sm">
             <input type="checkbox" checked={shared} onChange={(e) => setShared(e.target.checked)} />

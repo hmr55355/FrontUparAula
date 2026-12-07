@@ -114,7 +114,7 @@ function InstitutionInfoCard({ institution }: { institution: Institution }) {
   const field = (key: keyof typeof initial, label: string, placeholder?: string) => (
     <div className="space-y-1">
       <Label className="text-xs">{label}</Label>
-      <Input value={form[key]} placeholder={placeholder} onChange={(e) => setForm({ ...form, [key]: e.target.value })} />
+      <Input aria-label={label} value={form[key]} placeholder={placeholder} onChange={(e) => setForm({ ...form, [key]: e.target.value })} />
     </div>
   )
 
@@ -176,7 +176,7 @@ function LogoCard({ institutionId, hasLogo }: { institutionId: number; hasLogo: 
       <CardContent className="flex flex-col gap-3">
         {logoUrl && <img src={logoUrl} alt="Logo actual" className="h-16 w-auto rounded border object-contain" />}
         <div className="flex flex-wrap items-center gap-2">
-          <input type="file" accept="image/*" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
+          <input type="file" accept="image/*" aria-label="Elegir el logo de la institución" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
           <Button size="sm" variant="outline" disabled={!file || upload.isPending} onClick={() => upload.mutate()}>
             {upload.isPending ? 'Guardando...' : 'Guardar logo'}
           </Button>
@@ -259,6 +259,7 @@ function TeachersPanel({ institutionId }: { institutionId: number }) {
         <div className="flex flex-wrap gap-2">
           <Input
             placeholder="Correo del docente a invitar"
+            aria-label="Correo del docente a invitar"
             value={inviteEmail}
             onChange={(e) => setInviteEmail(e.target.value)}
             className="max-w-xs"
@@ -277,7 +278,9 @@ function TeachersPanel({ institutionId }: { institutionId: number }) {
               <TableHead>Correo</TableHead>
               <TableHead>Rol</TableHead>
               <TableHead>Estado</TableHead>
-              <TableHead></TableHead>
+              <TableHead>
+                <span className="sr-only">Acciones</span>
+              </TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -408,15 +411,15 @@ function CreateTeacherDialog({
         <div className="flex flex-col gap-3">
           <div className="space-y-1">
             <Label>Nombre</Label>
-            <Input value={name} onChange={(e) => setName(e.target.value)} />
+            <Input aria-label="Nombre" value={name} onChange={(e) => setName(e.target.value)} />
           </div>
           <div className="space-y-1">
             <Label>Correo</Label>
-            <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+            <Input aria-label="Correo" type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
           </div>
           <div className="space-y-1">
             <Label>Contraseña</Label>
-            <Input
+            <Input aria-label="Contraseña"
               type="text"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
@@ -425,7 +428,7 @@ function CreateTeacherDialog({
           </div>
           <div className="space-y-1">
             <Label>Rol</Label>
-            <select
+            <select aria-label="Rol"
               className="h-12 w-full rounded-md border border-input bg-transparent px-3"
               value={role}
               onChange={(e) => setRole(e.target.value as 'admin' | 'teacher')}
@@ -567,7 +570,7 @@ function TeacherCoursesDialog({
               <div className="flex flex-wrap items-end gap-2">
                 <div className="space-y-1">
                   <Label className="text-xs">Materia</Label>
-                  <select
+                  <select aria-label="Materia"
                     className="h-10 rounded-md border border-input bg-transparent px-2 text-sm"
                     value={subjectId}
                     onChange={(e) => {
@@ -585,7 +588,7 @@ function TeacherCoursesDialog({
                 </div>
                 <div className="space-y-1">
                   <Label className="text-xs">Grupo</Label>
-                  <select
+                  <select aria-label="Grupo"
                     className="h-10 rounded-md border border-input bg-transparent px-2 text-sm"
                     value={groupId}
                     disabled={!subjectId}
@@ -822,7 +825,7 @@ function GroupsPanel({ institutionId }: { institutionId: number }) {
         {shifts && shifts.length > 1 && (
           <div className="flex items-center gap-2">
             <Label className="text-sm text-muted-foreground">Ver jornada:</Label>
-            <select
+            <select aria-label="Ver jornada"
               className="h-9 rounded-md border border-input bg-transparent px-2 text-sm"
               value={shiftFilter}
               onChange={(e) => setShiftFilter(e.target.value ? Number(e.target.value) : '')}
@@ -845,7 +848,9 @@ function GroupsPanel({ institutionId }: { institutionId: number }) {
               <TableHead>Jornada</TableHead>
               <TableHead>Director(a) de grupo</TableHead>
               <TableHead>Estudiantes</TableHead>
-              <TableHead />
+              <TableHead>
+                <span className="sr-only">Acciones</span>
+              </TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -859,7 +864,7 @@ function GroupsPanel({ institutionId }: { institutionId: number }) {
                   />
                 </TableCell>
                 <TableCell>
-                  <select
+                  <select aria-label={`Grado de ${g.name}`}
                     className="h-9 rounded-md border border-input bg-transparent px-2 text-sm"
                     value={g.grade_level_id ?? ''}
                     onChange={(e) => updateGroup.mutate({ id: g.id, grade_level_id: Number(e.target.value) })}
@@ -873,7 +878,7 @@ function GroupsPanel({ institutionId }: { institutionId: number }) {
                   </select>
                 </TableCell>
                 <TableCell>
-                  <select
+                  <select aria-label={`Jornada de ${g.name}`}
                     className="h-9 rounded-md border border-input bg-transparent px-2 text-sm"
                     value={g.shift_id ?? ''}
                     onChange={(e) => updateGroup.mutate({ id: g.id, shift_id: Number(e.target.value) })}
@@ -1007,7 +1012,7 @@ function SubjectsPanel({ institutionId }: { institutionId: number }) {
       <CardContent className="flex flex-col gap-4">
         <div className="flex flex-col gap-2 rounded-md border p-3">
           <div className="flex gap-2">
-            <Input placeholder="Nombre de la materia" value={name} onChange={(e) => setName(e.target.value)} />
+            <Input placeholder="Nombre de la materia" aria-label="Nombre de la materia" value={name} onChange={(e) => setName(e.target.value)} />
             <Button onClick={() => createSubject.mutate()} disabled={!name || createSubject.isPending}>
               Agregar materia
             </Button>
@@ -1055,7 +1060,7 @@ function SubjectsPanel({ institutionId }: { institutionId: number }) {
                   <div className="flex flex-col gap-2 border-t pt-2">
                     <div className="space-y-1">
                       <Label className="text-xs">Nombre</Label>
-                      <Input
+                      <Input aria-label="Nombre"
                         className="h-9 max-w-sm"
                         value={editing.name}
                         onChange={(e) => setEditing({ ...editing, name: e.target.value })}
@@ -1372,7 +1377,7 @@ function AssignmentsPanel({ institutionId }: { institutionId: number }) {
                             </Button>
                           </div>
                         ) : (
-                          <SearchableSelect
+                          <SearchableSelect aria-label={`Docente de ${s.name} en ${g.name}`}
                             value=""
                             onChange={(userId) => assign.mutate({ groupId: g.id, subjectId: s.id, userId })}
                             options={teacherOptions}

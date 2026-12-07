@@ -159,7 +159,7 @@ export function LoanDialog({
                 <div className="grid grid-cols-[120px_1fr] gap-2">
                   <div className="space-y-1">
                     <Label>Grupo</Label>
-                    <select
+                    <select aria-label="Grupo"
                       className="h-12 w-full rounded-md border border-input bg-transparent px-2"
                       value={groupId}
                       onChange={(e) => {
@@ -177,7 +177,7 @@ export function LoanDialog({
                   </div>
                   <div className="space-y-1">
                     <Label>Estudiante</Label>
-                    <SearchableSelect
+                    <SearchableSelect aria-label="Estudiante"
                       value={studentId}
                       onChange={setStudentId}
                       disabled={!groupId}
@@ -189,7 +189,7 @@ export function LoanDialog({
               ) : (
                 <div className="space-y-1">
                   <Label>Docente</Label>
-                  <SearchableSelect
+                  <SearchableSelect aria-label="Docente"
                     value={teacherId}
                     onChange={setTeacherId}
                     placeholder="Selecciona un docente"
@@ -222,7 +222,7 @@ export function LoanDialog({
           <div className="grid grid-cols-[1fr_90px] gap-2">
             <div className="space-y-1">
               <Label>Recurso</Label>
-              <Input
+              <Input aria-label="Recurso"
                 placeholder={`Ej: ${LOAN_CATEGORIES[category].example}`}
                 value={itemName}
                 onChange={(e) => setItemName(e.target.value)}
@@ -230,23 +230,23 @@ export function LoanDialog({
             </div>
             <div className="space-y-1">
               <Label>Cantidad</Label>
-              <Input type="number" min={1} value={quantity} onChange={(e) => setQuantity(e.target.value)} />
+              <Input aria-label="Cantidad" type="number" min={1} value={quantity} onChange={(e) => setQuantity(e.target.value)} />
             </div>
           </div>
 
           <div className="space-y-1">
             <Label>Código o serial (opcional)</Label>
-            <Input placeholder="Ej: placa 0457" value={itemCode} onChange={(e) => setItemCode(e.target.value)} />
+            <Input aria-label="Código o serial (opcional)" placeholder="Ej: placa 0457" value={itemCode} onChange={(e) => setItemCode(e.target.value)} />
           </div>
 
           <div className="grid grid-cols-2 gap-2">
             <div className="space-y-1">
               <Label>Fecha del préstamo</Label>
-              <Input type="date" max={localDateString()} value={loanDate} onChange={(e) => setLoanDate(e.target.value)} />
+              <Input aria-label="Fecha del préstamo" type="date" max={localDateString()} value={loanDate} onChange={(e) => setLoanDate(e.target.value)} />
             </div>
             <div className="space-y-1">
               <Label>Debe devolverlo el</Label>
-              <Input type="date" min={loanDate} value={dueDate} onChange={(e) => setDueDate(e.target.value)} />
+              <Input aria-label="Debe devolverlo el" type="date" min={loanDate} value={dueDate} onChange={(e) => setDueDate(e.target.value)} />
             </div>
           </div>
           {!isEdit && (
@@ -273,7 +273,7 @@ export function LoanDialog({
 
           <div className="space-y-1">
             <Label>Observaciones (opcional)</Label>
-            <Input placeholder="Estado en que se entrega, accesorios…" value={notes} onChange={(e) => setNotes(e.target.value)} />
+            <Input aria-label="Observaciones (opcional)" placeholder="Estado en que se entrega, accesorios…" value={notes} onChange={(e) => setNotes(e.target.value)} />
           </div>
         </div>
 
@@ -336,7 +336,7 @@ export function ReturnLoanDialog({
         <div className="flex flex-col gap-3">
           <div className="space-y-1">
             <Label>Fecha de devolución</Label>
-            <Input type="date" max={localDateString()} value={returnedAt} onChange={(e) => setReturnedAt(e.target.value)} />
+            <Input aria-label="Fecha de devolución" type="date" max={localDateString()} value={returnedAt} onChange={(e) => setReturnedAt(e.target.value)} />
           </div>
           <div className="space-y-1">
             <Label>¿Cómo lo devolvió?</Label>
@@ -362,7 +362,7 @@ export function ReturnLoanDialog({
           </div>
           <div className="space-y-1">
             <Label>Observaciones (opcional)</Label>
-            <Input value={notes} onChange={(e) => setNotes(e.target.value)} />
+            <Input aria-label="Observaciones (opcional)" value={notes} onChange={(e) => setNotes(e.target.value)} />
           </div>
         </div>
         <DialogFooter className="gap-2 sm:justify-between">

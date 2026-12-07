@@ -88,11 +88,11 @@ export function AdjustFinalDialog({
           )}
           <div className="space-y-1">
             <Label>Nueva nota</Label>
-            <Input type="number" step="0.1" min={1} value={value} onChange={(e) => setValue(e.target.value)} />
+            <Input aria-label="Nueva nota" type="number" step="0.1" min={1} value={value} onChange={(e) => setValue(e.target.value)} />
           </div>
           <div className="space-y-1">
             <Label>Motivo del ajuste (obligatorio)</Label>
-            <Input
+            <Input aria-label="Motivo del ajuste (obligatorio)"
               value={reason}
               onChange={(e) => setReason(e.target.value)}
               placeholder="Ej: corrección tras revisión del examen físico"

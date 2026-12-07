@@ -56,7 +56,7 @@ export function GradeSheetReportDialog({ open, onOpenChange }: { open: boolean; 
             </p>
             <div className="space-y-1">
               <Label>Período</Label>
-              <select
+              <select aria-label="Período"
                 className="h-10 w-full rounded-md border border-input bg-transparent px-2 text-sm"
                 value={periodId}
                 onChange={(e) => setPeriodId(Number(e.target.value))}

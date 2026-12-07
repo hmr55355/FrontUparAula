@@ -152,7 +152,7 @@ export function AddActivityDialog({
         <div className="flex flex-col gap-3">
           <div className="space-y-1">
             <Label>Sección</Label>
-            <select
+            <select aria-label="Sección"
               className="h-12 w-full rounded-md border border-input bg-transparent px-3"
               value={sectionId}
               onChange={(e) => setSectionId(Number(e.target.value))}
@@ -167,7 +167,7 @@ export function AddActivityDialog({
           <div className="grid grid-cols-[1fr_110px] gap-3">
             <div className="space-y-1">
               <Label>Nombre</Label>
-              <Input
+              <Input aria-label="Nombre"
                 autoFocus
                 placeholder="Quiz 2"
                 value={name}
@@ -179,7 +179,7 @@ export function AddActivityDialog({
             </div>
             <div className="space-y-1">
               <Label>Encabezado</Label>
-              <Input
+              <Input aria-label="Encabezado"
                 maxLength={8}
                 placeholder="Q2"
                 value={shortName}
@@ -193,11 +193,11 @@ export function AddActivityDialog({
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1">
               <Label>Nota máxima</Label>
-              <Input type="number" step="0.1" min={1} max={10} value={maxScore} onChange={(e) => setMaxScore(e.target.value)} />
+              <Input aria-label="Nota máxima" type="number" step="0.1" min={1} max={10} value={maxScore} onChange={(e) => setMaxScore(e.target.value)} />
             </div>
             <div className="space-y-1">
               <Label>Fecha (opcional)</Label>
-              <Input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
+              <Input aria-label="Fecha (opcional)" type="date" value={date} onChange={(e) => setDate(e.target.value)} />
             </div>
           </div>
           {workGroupSets.length > 0 && (

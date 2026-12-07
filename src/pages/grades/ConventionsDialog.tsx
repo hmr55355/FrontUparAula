@@ -340,7 +340,7 @@ function NewConventionForm({ onCreated }: { onCreated: () => void }) {
       <div className="flex flex-wrap items-end gap-2">
         <div className="space-y-1">
           <Label className="text-xs">Abreviatura o ícono</Label>
-          <Input
+          <Input aria-label="Abreviatura o ícono"
             className="h-9 w-24 text-center font-semibold"
             maxLength={10}
             placeholder="NP"
@@ -350,11 +350,11 @@ function NewConventionForm({ onCreated }: { onCreated: () => void }) {
         </div>
         <div className="min-w-[10rem] flex-1 space-y-1">
           <Label className="text-xs">Significado</Label>
-          <Input className="h-9" maxLength={100} placeholder="No presentó" value={label} onChange={(e) => setLabel(e.target.value)} />
+          <Input aria-label="Significado" className="h-9" maxLength={100} placeholder="No presentó" value={label} onChange={(e) => setLabel(e.target.value)} />
         </div>
         <div className="space-y-1">
           <Label className="text-xs">Nota (opcional)</Label>
-          <Input
+          <Input aria-label="Nota (opcional)"
             className="h-9 w-24 text-center"
             inputMode="decimal"
             placeholder="Sin nota"

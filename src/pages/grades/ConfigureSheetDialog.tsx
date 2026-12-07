@@ -264,11 +264,11 @@ export function ConfigureSheetDialog({
                 <div className="grid grid-cols-2 gap-2">
                   <div className="space-y-1">
                     <Label>Nombre</Label>
-                    <Input value={selected.name} onChange={(e) => updateSection(selectedIndex, { name: e.target.value })} />
+                    <Input aria-label="Nombre" value={selected.name} onChange={(e) => updateSection(selectedIndex, { name: e.target.value })} />
                   </div>
                   <div className="space-y-1">
                     <Label>Peso en Def Total (%)</Label>
-                    <Input
+                    <Input aria-label="Peso en Def Total (%)"
                       type="number"
                       value={selected.weight}
                       onChange={(e) => updateSection(selectedIndex, { weight: Number(e.target.value) })}
@@ -276,7 +276,7 @@ export function ConfigureSheetDialog({
                   </div>
                   <div className="space-y-1">
                     <Label>Color</Label>
-                    <Input
+                    <Input aria-label="Color"
                       type="color"
                       value={selected.color}
                       onChange={(e) => updateSection(selectedIndex, { color: e.target.value })}
@@ -284,7 +284,7 @@ export function ConfigureSheetDialog({
                   </div>
                   <div className="space-y-1">
                     <Label>Cálculo de definitiva</Label>
-                    <select
+                    <select aria-label="Cálculo de definitiva"
                       className="h-12 w-full rounded-md border border-input bg-transparent px-3"
                       value={selected.final_calculation}
                       onChange={(e) => updateSection(selectedIndex, { final_calculation: e.target.value as GradeSectionDraft['final_calculation'] })}
@@ -308,7 +308,7 @@ export function ConfigureSheetDialog({
                   {selected.has_section_final && (
                     <div className="space-y-1">
                       <Label className="text-xs">Nombre de esa columna</Label>
-                      <Input
+                      <Input aria-label="Nombre de esa columna"
                         className="h-10 w-32"
                         maxLength={20}
                         placeholder="Def"
@@ -367,11 +367,11 @@ export function ConfigureSheetDialog({
                     <div key={columnIndex} className="grid grid-cols-[1fr_70px_140px_70px_auto] items-end gap-2 rounded-md border p-2">
                       <div className="space-y-1">
                         <Label className="text-xs">Nombre</Label>
-                        <Input value={column.name} onChange={(e) => updateColumn(columnIndex, { name: e.target.value })} />
+                        <Input aria-label="Nombre" value={column.name} onChange={(e) => updateColumn(columnIndex, { name: e.target.value })} />
                       </div>
                       <div className="space-y-1">
                         <Label className="text-xs">Corto</Label>
-                        <Input
+                        <Input aria-label="Corto"
                           maxLength={8}
                           value={column.short_name}
                           onChange={(e) => updateColumn(columnIndex, { short_name: e.target.value })}
@@ -379,7 +379,7 @@ export function ConfigureSheetDialog({
                       </div>
                       <div className="space-y-1">
                         <Label className="text-xs">Tipo</Label>
-                        <select
+                        <select aria-label="Tipo"
                           className="h-12 w-full rounded-md border border-input bg-transparent px-2 text-sm"
                           value={column.column_type}
                           onChange={(e) => updateColumn(columnIndex, { column_type: e.target.value as GradeColumnDraft['column_type'] })}
@@ -393,7 +393,7 @@ export function ConfigureSheetDialog({
                       </div>
                       <div className="space-y-1">
                         <Label className="text-xs">Peso %</Label>
-                        <Input
+                        <Input aria-label="Peso %"
                           type="number"
                           value={column.weight}
                           disabled={weightMode === 'automatic'}
@@ -424,7 +424,7 @@ export function ConfigureSheetDialog({
                       <div className="col-span-5 grid grid-cols-[90px_150px_1fr] gap-2">
                         <div className="space-y-1">
                           <Label className="text-xs">Nota máx.</Label>
-                          <Input
+                          <Input aria-label="Nota máx."
                             type="number"
                             step="0.1"
                             min={1}
@@ -436,7 +436,7 @@ export function ConfigureSheetDialog({
                         </div>
                         <div className="space-y-1">
                           <Label className="text-xs">Fecha (opcional)</Label>
-                          <Input
+                          <Input aria-label="Fecha (opcional)"
                             type="date"
                             className="h-10"
                             value={column.date ?? ''}
@@ -445,7 +445,7 @@ export function ConfigureSheetDialog({
                         </div>
                         <div className="space-y-1">
                           <Label className="text-xs">Descripción (opcional)</Label>
-                          <Input
+                          <Input aria-label="Descripción (opcional)"
                             className="h-10"
                             placeholder="Qué se evalúa en esta actividad"
                             value={column.description ?? ''}
@@ -457,7 +457,7 @@ export function ConfigureSheetDialog({
                         <div className="col-span-5 grid grid-cols-3 gap-2 border-t pt-2">
                           <div className="space-y-1">
                             <Label className="text-xs">Nota base</Label>
-                            <Input
+                            <Input aria-label="Nota base"
                               type="number"
                               value={column.attendance_base_score ?? 10}
                               onChange={(e) => updateColumn(columnIndex, { attendance_base_score: Number(e.target.value) })}
@@ -465,7 +465,7 @@ export function ConfigureSheetDialog({
                           </div>
                           <div className="space-y-1">
                             <Label className="text-xs">Penal. injustificada</Label>
-                            <Input
+                            <Input aria-label="Penal. injustificada"
                               type="number"
                               value={column.absence_penalty ?? 0.5}
                               onChange={(e) => updateColumn(columnIndex, { absence_penalty: Number(e.target.value) })}
@@ -473,7 +473,7 @@ export function ConfigureSheetDialog({
                           </div>
                           <div className="space-y-1">
                             <Label className="text-xs">Penal. justificada</Label>
-                            <Input
+                            <Input aria-label="Penal. justificada"
                               type="number"
                               value={column.justified_absence_penalty ?? 0.1}
                               onChange={(e) => updateColumn(columnIndex, { justified_absence_penalty: Number(e.target.value) })}
@@ -484,7 +484,7 @@ export function ConfigureSheetDialog({
                       {column.column_type === 'custom_formula' && (
                         <div className="col-span-5 border-t pt-2">
                           <Label className="text-xs">Fórmula (usa los nombres cortos, ej: (ev1 + ev2) / 2)</Label>
-                          <Input
+                          <Input aria-label="Fórmula (usa los nombres cortos, ej: (ev1 + ev2) / 2)"
                             value={column.formula ?? ''}
                             onChange={(e) => updateColumn(columnIndex, { formula: e.target.value })}
                           />
@@ -506,7 +506,7 @@ export function ConfigureSheetDialog({
               Plantillas
             </Button>
             {templates && templates.length > 0 && (
-              <select
+              <select aria-label="Cargar plantilla"
                 className="h-9 rounded-md border border-input bg-transparent px-2 text-sm"
                 defaultValue=""
                 onChange={(e) => e.target.value && loadTemplate(Number(e.target.value))}

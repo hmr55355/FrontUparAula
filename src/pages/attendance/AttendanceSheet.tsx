@@ -119,7 +119,7 @@ export function AttendanceSheet() {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <select
+          <select aria-label="Período"
             className="h-9 rounded-md border border-input bg-transparent px-2 text-sm"
             value={periodId ?? ''}
             onChange={(e) => setPeriodId(Number(e.target.value))}

@@ -109,7 +109,7 @@ export function AcademicYearSettings() {
           <CardDescription>Gestiona los años lectivos de tu institución</CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-3">
-          <select
+          <select aria-label="Año lectivo"
             className="h-10 w-full rounded-md border border-input bg-transparent px-2 text-sm"
             value={selectedYearId}
             onChange={(e) => setSelectedYearId(Number(e.target.value))}
@@ -149,15 +149,15 @@ export function AcademicYearSettings() {
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
             <div className="space-y-1">
               <Label>Nombre</Label>
-              <Input value={newPeriodName} onChange={(e) => setNewPeriodName(e.target.value)} placeholder="Tercer Período" />
+              <Input aria-label="Nombre" value={newPeriodName} onChange={(e) => setNewPeriodName(e.target.value)} placeholder="Tercer Período" />
             </div>
             <div className="space-y-1">
               <Label>Inicio</Label>
-              <Input type="date" value={newPeriodStart} onChange={(e) => setNewPeriodStart(e.target.value)} />
+              <Input aria-label="Inicio" type="date" value={newPeriodStart} onChange={(e) => setNewPeriodStart(e.target.value)} />
             </div>
             <div className="space-y-1">
               <Label>Fin</Label>
-              <Input type="date" value={newPeriodEnd} onChange={(e) => setNewPeriodEnd(e.target.value)} />
+              <Input aria-label="Fin" type="date" value={newPeriodEnd} onChange={(e) => setNewPeriodEnd(e.target.value)} />
             </div>
           </div>
           <Button size="sm" variant="outline" className="w-fit" onClick={createPeriod} disabled={saving || !selectedYearId}>
@@ -233,15 +233,15 @@ function PeriodRow({ period, onActivate }: { period: Period; onActivate: (id: nu
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
           <div className="space-y-1">
             <Label className="text-xs">Nombre</Label>
-            <Input value={name} onChange={(e) => setName(e.target.value)} />
+            <Input aria-label="Nombre" value={name} onChange={(e) => setName(e.target.value)} />
           </div>
           <div className="space-y-1">
             <Label className="text-xs">Inicio</Label>
-            <Input type="date" value={start} onChange={(e) => setStart(e.target.value)} />
+            <Input aria-label="Inicio" type="date" value={start} onChange={(e) => setStart(e.target.value)} />
           </div>
           <div className="space-y-1">
             <Label className="text-xs">Fin</Label>
-            <Input type="date" value={end} onChange={(e) => setEnd(e.target.value)} />
+            <Input aria-label="Fin" type="date" value={end} onChange={(e) => setEnd(e.target.value)} />
           </div>
         </div>
         <p className="text-xs text-muted-foreground">
@@ -333,7 +333,7 @@ function YearControls({ year }: { year: AcademicYear }) {
       </div>
       <div className="space-y-1">
         <Label className="text-xs">Fin</Label>
-        <Input type="date" value={end} onChange={(e) => setEnd(e.target.value)} />
+        <Input aria-label="Fin" type="date" value={end} onChange={(e) => setEnd(e.target.value)} />
       </div>
       {changed && (
         <Button size="sm" onClick={saveDates} disabled={saving}>

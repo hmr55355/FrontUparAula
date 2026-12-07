@@ -171,7 +171,7 @@ export function GroupRoster({
           {action.kind === 'transfer' && (
             <div className="space-y-1">
               <Label className="text-xs">Grupo de destino</Label>
-              <select
+              <select aria-label="Grupo de destino"
                 className="h-9 rounded-md border border-input bg-transparent px-2 text-sm"
                 value={targetGroupId}
                 onChange={(e) => setTargetGroupId(e.target.value ? Number(e.target.value) : '')}
@@ -187,12 +187,12 @@ export function GroupRoster({
           )}
           <div className="space-y-1">
             <Label className="text-xs">Fecha</Label>
-            <Input type="date" className="h-9 w-40" value={date} onChange={(e) => setDate(e.target.value)} />
+            <Input aria-label="Fecha" type="date" className="h-9 w-40" value={date} onChange={(e) => setDate(e.target.value)} />
           </div>
           {action.kind !== 'enroll' && (
             <div className="min-w-[10rem] flex-1 space-y-1">
               <Label className="text-xs">Motivo (opcional)</Label>
-              <Input className="h-9" value={reason} onChange={(e) => setReason(e.target.value)} />
+              <Input aria-label="Motivo (opcional)" className="h-9" value={reason} onChange={(e) => setReason(e.target.value)} />
             </div>
           )}
         </div>

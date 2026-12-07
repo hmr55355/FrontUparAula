@@ -61,7 +61,7 @@ export function MonitorLayout() {
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-semibold">Monitor · {user?.name}</p>
           {courses && courses.length > 1 ? (
-            <select
+            <select aria-label="Curso"
               className="h-7 max-w-full rounded border border-input bg-transparent px-1 text-xs"
               value={course?.id ?? ''}
               onChange={(e) => setCourseMonitorId(Number(e.target.value))}

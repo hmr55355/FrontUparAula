@@ -112,7 +112,7 @@ export function GradeSheet() {
           <p className="text-sm text-muted-foreground">Planilla de calificaciones</p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <select
+          <select aria-label="Período"
             className="h-9 rounded-md border border-input bg-transparent px-2 text-sm"
             value={pId}
             onChange={(e) => navigate(`/grades/${gsId}/${e.target.value}`)}
@@ -281,7 +281,7 @@ function CopyFromPeriod({
   return (
     <div className="flex flex-wrap items-center justify-center gap-2 border-t pt-3 text-sm">
       <span className="text-muted-foreground">o copia la de otro período:</span>
-      <select
+      <select aria-label="Período del que se copia"
         className="h-9 rounded-md border border-input bg-transparent px-2 text-sm"
         value={fromPeriodId}
         onChange={(e) => setFromPeriodId(e.target.value ? Number(e.target.value) : '')}

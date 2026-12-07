@@ -55,7 +55,7 @@ export function Observations() {
         </Button>
       </div>
 
-      <select
+      <select aria-label="Filtrar por tipo"
         className="h-10 w-fit rounded-md border border-input bg-transparent px-2 text-sm"
         value={typeFilter}
         onChange={(e) => setTypeFilter(e.target.value as ObservationType | '')}

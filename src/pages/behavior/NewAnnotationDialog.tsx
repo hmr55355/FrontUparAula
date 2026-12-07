@@ -145,7 +145,7 @@ export function NewAnnotationDialog({
         <div className="flex flex-col gap-3">
           <div className="space-y-1">
             <Label>Estudiante</Label>
-            <SearchableSelect
+            <SearchableSelect aria-label="Estudiante"
               value={studentId}
               onChange={setStudentId}
               placeholder="Selecciona un estudiante"
@@ -156,13 +156,13 @@ export function NewAnnotationDialog({
 
           <div className="space-y-1">
             <Label>Fecha</Label>
-            <Input type="date" value={date} max={localDateString()} onChange={(e) => setDate(e.target.value)} />
+            <Input aria-label="Fecha" type="date" value={date} max={localDateString()} onChange={(e) => setDate(e.target.value)} />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1">
               <Label>Tipo</Label>
-              <select
+              <select aria-label="Tipo"
                 className="h-12 w-full rounded-md border border-input bg-transparent px-3"
                 value={type}
                 onChange={(e) => setType(e.target.value as BehaviorType)}
@@ -176,7 +176,7 @@ export function NewAnnotationDialog({
             </div>
             <div className="space-y-1">
               <Label>Categoría</Label>
-              <select
+              <select aria-label="Categoría"
                 className="h-12 w-full rounded-md border border-input bg-transparent px-3"
                 value={category}
                 onChange={(e) => setCategory(e.target.value as BehaviorCategory)}
@@ -192,12 +192,12 @@ export function NewAnnotationDialog({
 
           <div className="space-y-1">
             <Label>Título corto</Label>
-            <Input maxLength={80} value={title} onChange={(e) => setTitle(e.target.value)} />
+            <Input aria-label="Título corto" maxLength={80} value={title} onChange={(e) => setTitle(e.target.value)} />
           </div>
 
           <div className="space-y-1">
             <Label>Descripción</Label>
-            <textarea
+            <textarea aria-label="Descripción"
               className="min-h-[80px] w-full rounded-md border border-input bg-transparent px-3 py-2"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
@@ -206,7 +206,7 @@ export function NewAnnotationDialog({
 
           <div className="space-y-1">
             <Label>Acción tomada (opcional)</Label>
-            <Input value={actionTaken} onChange={(e) => setActionTaken(e.target.value)} />
+            <Input aria-label="Acción tomada (opcional)" value={actionTaken} onChange={(e) => setActionTaken(e.target.value)} />
           </div>
 
           <label className="flex items-center gap-2 text-sm">

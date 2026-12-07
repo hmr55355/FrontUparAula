@@ -83,7 +83,7 @@ export function Behavior() {
       </div>
 
       <div className="flex flex-wrap gap-2">
-        <select
+        <select aria-label="Filtrar por tipo"
           className="h-10 rounded-md border border-input bg-transparent px-2 text-sm"
           value={typeFilter}
           onChange={(e) => setTypeFilter(e.target.value as BehaviorType | '')}
@@ -95,7 +95,7 @@ export function Behavior() {
             </option>
           ))}
         </select>
-        <select
+        <select aria-label="Filtrar por categoría"
           className="h-10 rounded-md border border-input bg-transparent px-2 text-sm"
           value={categoryFilter}
           onChange={(e) => setCategoryFilter(e.target.value as BehaviorCategory | '')}

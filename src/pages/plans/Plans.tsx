@@ -133,9 +133,9 @@ export function Plans() {
       {view === 'list' && (
         <>
           <div className="flex items-center gap-2">
-            <Input type="date" value={from} onChange={(e) => setFrom(e.target.value)} />
+            <Input type="date" aria-label="Desde" value={from} onChange={(e) => setFrom(e.target.value)} />
             <span className="text-sm text-muted-foreground">a</span>
-            <Input type="date" value={to} onChange={(e) => setTo(e.target.value)} />
+            <Input type="date" aria-label="Hasta" value={to} onChange={(e) => setTo(e.target.value)} />
           </div>
 
           {isLoading && <p className="text-sm text-muted-foreground">Cargando bitácora...</p>}

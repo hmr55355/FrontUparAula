@@ -86,7 +86,7 @@ export function StudentBulletinReportDialog({
         <div className="flex flex-col gap-3">
           <div className="space-y-1">
             <Label>Grupo</Label>
-            <SearchableSelect
+            <SearchableSelect aria-label="Grupo"
               value={groupId}
               onChange={(id) => {
                 setGroupId(id)
@@ -99,7 +99,7 @@ export function StudentBulletinReportDialog({
 
           <div className="space-y-1">
             <Label>Estudiante</Label>
-            <SearchableSelect
+            <SearchableSelect aria-label="Estudiante"
               value={studentId}
               onChange={setStudentId}
               options={(students ?? []).map((s) => ({ id: s.id, label: `${s.last_name} ${s.first_name}` }))}
@@ -108,7 +108,7 @@ export function StudentBulletinReportDialog({
 
           <div className="space-y-1">
             <Label>Período</Label>
-            <select
+            <select aria-label="Período"
               className="h-10 w-full rounded-md border border-input bg-transparent px-2 text-sm"
               value={periodId}
               onChange={(e) => setPeriodId(Number(e.target.value))}

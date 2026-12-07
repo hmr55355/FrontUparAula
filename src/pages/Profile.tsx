@@ -50,6 +50,7 @@ export function Profile() {
 
   return (
     <div className="mx-auto flex max-w-2xl flex-col gap-6">
+      <h1 className="sr-only">Mi perfil</h1>
       <AvatarCard />
       <BorrowedLoansCard />
       <Card>
@@ -66,7 +67,7 @@ export function Profile() {
             </div>
             <div className="space-y-2">
               <Label>Correo electrónico</Label>
-              <Input value={user?.email ?? ''} disabled />
+              <Input aria-label="Correo electrónico" value={user?.email ?? ''} disabled />
             </div>
             <div className="space-y-2">
               <Label htmlFor="phone">Teléfono</Label>
@@ -147,7 +148,7 @@ function AvatarCard() {
           <UserCircle className="h-20 w-20 text-muted-foreground" />
         )}
         <div className="flex flex-col gap-2">
-          <input type="file" accept="image/*" onChange={(e) => pick(e.target.files?.[0] ?? null)} />
+          <input type="file" accept="image/*" aria-label="Elegir foto de perfil" onChange={(e) => pick(e.target.files?.[0] ?? null)} />
           <div className="flex gap-2">
             <Button size="sm" onClick={() => upload()} disabled={!file || saving}>
               {saving ? 'Guardando...' : 'Guardar foto'}

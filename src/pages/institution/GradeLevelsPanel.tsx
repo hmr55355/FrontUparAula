@@ -136,7 +136,9 @@ export function GradeLevelsPanel({ institutionId }: { institutionId: number }) {
               <TableHead>Grado</TableHead>
               <TableHead>Grupos</TableHead>
               <TableHead>Materias vinculadas</TableHead>
-              <TableHead></TableHead>
+              <TableHead>
+                <span className="sr-only">Acciones</span>
+              </TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
